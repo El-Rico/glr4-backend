@@ -10,15 +10,9 @@ export default {
       console.log("CRON JOB STARTED");
 
       const newDays = new Date(currentYear, currentMonth + 1, 1, 0, 0);
+      const endDate = new Date(currentYear, currentMonth + 2, 1, 0, 0);
 
-      console.log("newDays.getMonth(): ", newDays.getMonth());
-      console.log("currentMonth + 1: ", currentMonth + 1);
-      console.log("newDays.getFullYear(): ", newDays.getFullYear());
-
-      while (
-        newDays.getMonth() === currentMonth + 1 &&
-        newDays.getFullYear() === currentYear
-      ) {
+      while (newDays < endDate) {
         // MAANDAG
         if (newDays.getDay() === 1) {
           await addLessons(strapi, newDays, 9, 30, 1, 6); // Date, hour, minutes, classId, capacity
@@ -52,7 +46,7 @@ export default {
     },
     options: {
       rule: "0 13 1 * *", // At 13:00 on day-of-month 1
-      //   tz: "Europe/Amsterdam",
+      tz: "Europe/Amsterdam",
     },
   },
 };
