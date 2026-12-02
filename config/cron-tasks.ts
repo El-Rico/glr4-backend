@@ -45,7 +45,7 @@ export default {
       console.log("CRON JOB FINISHED");
     },
     options: {
-      rule: "15 14 2 * *", // At 14:15 on day-of-month 2
+      rule: "0 8 1 * *", // At 08:00 on day-of-month 1
       tz: "Europe/Amsterdam",
     },
   },
