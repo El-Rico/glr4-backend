@@ -1,4 +1,4 @@
-import moment from "moment";
+import moment from "moment-timezone";
 
 export default async function addLessons(
   strapi,
@@ -8,15 +8,18 @@ export default async function addLessons(
   classId,
   capacity
 ) {
-  const date = new Date(
-    newDays.getFullYear(),
-    newDays.getMonth(),
-    newDays.getDate(),
-    timeHour,
-    timeMinutes
+  const date = moment.tz(
+    {
+      year: newDays.getFullYear(),
+      month: newDays.getMonth(),
+      day: newDays.getDate(),
+      hour: timeHour,
+      minute: timeMinutes,
+    },
+    "Europe/Amsterdam"
   );
 
-  const weekNumber = moment(date, "MM-DD-YYYY").week();
+  const weekNumber = date.week();
   const filterEvenOdd = weekNumber % 2 === 0 ? "odd" : "even";
 
   const classData = await strapi.entityService.findOne(
